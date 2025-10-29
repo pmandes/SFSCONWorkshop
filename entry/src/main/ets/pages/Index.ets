@@ -1,11 +1,12 @@
-import { CurrentWeather, WeatherData } from '@mymeteo/data';
+import { City, CurrentWeather, WeatherData } from '@mymeteo/data';
+import { CurrentWeatherComponent } from '../view/CurrentWeatherComponent';
 import { weatherViewModel, WeatherViewModel } from '../viewmodel/WeatherViewModel';
 
 @Entry
 @Component
 struct Index {
-
-  @State weatherData?: WeatherData = undefined;
+  @State currentWeather?: CurrentWeather = undefined;
+  @State city?: City = undefined;
 
   aboutToAppear(): void {
     console.debug("Index page is about to appear...");
@@ -17,21 +18,18 @@ struct Index {
 
       //... UI components
 
-      Flex({
-        alignItems: ItemAlign.Center,
-        justifyContent: FlexAlign.Center
-      }) {
-        //Text("Hello SFSCON ;)");
+      //Text(JSON.stringify(this.currentWeather)).fontSize(10);
 
-        Text(JSON.stringify(this.weatherData));
-
+      if (this.currentWeather) {
+        CurrentWeatherComponent({ city: this.city, currentWeather: this.currentWeather })
       }
-      .flexGrow(1)
 
-    }
-    .margin({ bottom: 64 })
-    .padding( 16 )
-    .height('100%')
+    }.margin( { bottom: 64  } ).padding( 16 )
+    .linearGradient({
+      direction: GradientDirection.RightBottom,
+      colors: [['#ffcad8ea', 0.0], ['#ff2f6ba7', 1.0]]
+    })
+    .height("100%")
   }
 
   onPageShow(): void {
@@ -43,6 +41,14 @@ struct Index {
   }
 
   async fetchWeather() {
-    this.weatherData = await weatherViewModel.getWeatherData(46.491592898281766, 11.342007045440635);
+
+    this.city = {
+      name: "Bolzano",
+      lat: 46.491592898281766,
+      lon: 11.342007045440635,
+    };
+
+    const data = await weatherViewModel.getWeatherData(this.city.lat, this.city.lon);
+    this.currentWeather = data.currentWeather;
   }
 }

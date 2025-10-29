@@ -11,6 +11,38 @@
     {
       "name": "EntryAbility_label",
       "value": "label"
+    },
+    {
+      "name": "no_weather_data",
+      "value": "No weather data..."
+    },
+    {
+      "name": "wind",
+      "value": "Wind"
+    },
+    {
+      "name": "wind_speed_10m",
+      "value": "Speed: %s"
+    },
+    {
+      "name": "wind_direction_10m",
+      "value": "Direction: %s"
+    },
+    {
+      "name": "wind_gusts_10m",
+      "value": "Gusts: %s"
+    },
+    {
+      "name": "pressure",
+      "value": "Pressure"
+    },
+    {
+      "name": "humidity",
+      "value": "Humidity"
+    },
+    {
+      "name": "relative_humidity_2m",
+      "value": "Relative: %s"
     }
   ]
 }

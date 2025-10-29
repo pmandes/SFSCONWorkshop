@@ -1,3 +1,12 @@
+export interface City {
+  place_id?:     number,
+  name?:         string,
+  display_name?: string,
+  lon?:          number,
+  lat?:          number,
+  last_update?:  Date
+}
+
 export interface CurrentWeather {
   latitude?:              number;
   longitude?:             number;
@@ -8,7 +17,7 @@ export interface CurrentWeather {
   elevation?:             number;
   current_units?:         CurrentUnits;
   current?:               Current;
-  last_update:            Date;
+  last_update?:            Date;
 }
 
 export interface Current {
