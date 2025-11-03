@@ -5,7 +5,8 @@
     "description": "$string:module_desc",
     "mainElement": "EntryAbility",
     "deviceTypes": [
-      "default"
+      "default",
+      "wearable"
     ],
     "deliveryWithInstall": true,
     "installationFree": false,

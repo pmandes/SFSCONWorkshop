@@ -18,7 +18,7 @@ export struct CurrentWeatherComponent {
     Column() {
 
       Text(`${this.city?.name}`)
-        .fontSize(28)
+        .fontSize(20)
         .fontWeight(FontWeight.Bold)
         .fontColor(Color.White)
         .textShadow({
@@ -32,13 +32,13 @@ export struct CurrentWeatherComponent {
 
         Image($r('app.media.ic_location_pointer'))
           .fillColor(Color.White)
-          .width(16)
-          .height(16)
+          .width(8)
+          .height(8)
           .margin({ right: 4 });
 
         Text(toDMS(this.city?.lat, CoordinateType.LATITUDE) + ", "
           + toDMS(this.city?.lon, CoordinateType.LONGITUDE))
-          .fontSize(12)
+          .fontSize(8)
           .fontColor(Color.White)
           .textShadow({
             color: 0x88000000,
@@ -46,74 +46,80 @@ export struct CurrentWeatherComponent {
             offsetY: 1,
             radius: 1
           })
+
       }.padding({ top: 6, bottom: 6 })
 
       if (this.currentWeather) {
 
         Row() {
+
+          // LEFT COLUMN
+
           Column() {
 
             Row() {
               Image($r('app.media.ic_small_wind')).width(16).margin({ right: 4 });
-              Text($r('app.string.wind')).fontColor(Color.White).fontSize(14).fontWeight(FontWeight.Bold)
+              Text($r('app.string.wind')).fontColor(Color.White).fontSize(10).fontWeight(FontWeight.Bold)
             }.margin({ bottom: 2 })
 
             Text($r('app.string.wind_speed_10m', `${this.current?.wind_speed_10m} ${this.units?.wind_speed_10m}`))
               .fontColor(Color.White)
-              .fontSize(12)
+              .fontSize(8)
               .margin({ left: 21 })
 
             Text($r('app.string.wind_direction_10m',
               `${this.current?.wind_direction_10m}${this.units?.wind_direction_10m}`))
               .fontColor(Color.White)
-              .fontSize(12)
+              .fontSize(8)
               .margin({ left: 21 })
 
             Text($r('app.string.wind_gusts_10m', `${this.current?.wind_gusts_10m} ${this.units?.wind_gusts_10m}`))
               .fontColor(Color.White)
-              .fontSize(12)
+              .fontSize(8)
               .margin({ left: 21 })
 
             Row() {
               Image($r('app.media.ic_small_pressure')).width(16).margin({ right: 4 })
-              Text($r('app.string.pressure')).fontColor(Color.White).fontSize(14).fontWeight(FontWeight.Bold)
+              Text($r('app.string.pressure')).fontColor(Color.White).fontSize(10).fontWeight(FontWeight.Bold)
             }.margin({ top: 8, bottom: 2 })
 
             Text(`${this.current?.surface_pressure} ${this.units?.surface_pressure}`)
               .fontColor(Color.White)
-              .fontSize(12)
+              .fontSize(8)
               .margin({ left: 21 })
 
             Row() {
               Image($r('app.media.ic_small_humidity')).width(16).margin({ right: 4 })
-              Text($r('app.string.humidity')).fontColor(Color.White).fontSize(14).fontWeight(FontWeight.Bold)
+              Text($r('app.string.humidity')).fontColor(Color.White).fontSize(10).fontWeight(FontWeight.Bold)
             }.margin({ top: 8, bottom: 2 })
 
             Text($r('app.string.relative_humidity_2m',
               `${this.current?.relative_humidity_2m}${this.units?.relative_humidity_2m}`))
               .fontColor(Color.White)
-              .fontSize(12)
+              .fontSize(8)
               .margin({ left: 21 })
 
-          }.width("50%")
-          .alignItems(HorizontalAlign.Start)
-          .margin({ top: 8 })
+          }.width("50%").alignItems(HorizontalAlign.Start)
+          //.backgroundColor(Color.Red)
+
+          // RIGHT COLUMN
 
           Column() {
 
             WeatherIcon({
               weatherCode: this.current?.weather_code,
               isDay: this.current?.is_day === 1 ? true : false
-            }).width(128).height(128)
+            }).width("100%").height(80)
+              //.borderColor(Color.Black).borderWidth(2)
 
             Row() {
 
               TemperatureIcon({
                 temp: this.current?.temperature_2m
-              }).width(32).height(48);
+              }).width(16).height(32);
 
               Text(`${this.current?.temperature_2m}`)
-                .fontSize(36)
+                .fontSize(18)
                 .fontColor(Color.White)
                 .textShadow({
                   color: '#000000',
@@ -123,36 +129,36 @@ export struct CurrentWeatherComponent {
                 })
 
               Text(`${this.units?.temperature_2m}`)
-                .fontSize(16)
+                .fontSize(8)
                 .fontColor(Color.White)
                 .textShadow({
                   color: '#000000',
                   offsetX: 2,
                   offsetY: 2,
                   radius: 2
-                }).margin({ top: -13, left: 3 })
+                }).margin({ top: -10, left: 3 })
             }
 
           }.width("50%").alignItems(HorizontalAlign.Center)
-        }.width("100%")
+          //.backgroundColor(Color.Green)
+
+        }.width("100%").alignItems(VerticalAlign.Top)
+        //.backgroundColor(Color.Blue)
 
       } else {
         Text($r('app.string.no_weather_data'))
           .fontColor(Color.White)
-          .fontSize(12)
+          .fontSize(8)
           .margin({ top: 16, left: 4 })
       }
 
       //Text(JSON.stringify(this.currentWeather)).fontSize(8).fontColor(Color.Gray);
     }
     .alignItems(HorizontalAlign.Start)
-    .borderRadius(20)
-    .backgroundColor(0x22000000)
-    .shadow(ShadowStyle.OUTER_DEFAULT_SM)
-    .padding(16)
-    .width("100%")
-    .margin({
-      top: 16
-    })
+    //.borderRadius(50)
+    //.backgroundColor(0x22000000)
+    //.shadow(ShadowStyle.OUTER_DEFAULT_SM)
+    .padding(20)
+    .width("100%").height("100%")
   }
 }

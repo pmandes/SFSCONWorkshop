@@ -3,38 +3,39 @@
     "signingConfigs": [
       {
         "name": "default",
+        "type": "HarmonyOS",
         "material": {
-          "certpath": "C:/Users/pmandes/.ohos/config/openharmony/default_SFSCONWorkshop_Z3K8Mo3tKlzXOaibgePxxzle9K2aqTQVBAbweHiiOrc=.cer",
+          "certpath": "C:\\Users\\pmandes\\.ohos\\config\\default_SFSCONWorkshop_Z3K8Mo3tKlzXOaibgePxxzle9K2aqTQVBAbweHiiOrc=.cer",
           "keyAlias": "debugKey",
-          "keyPassword": "0000001A28B78AABBE3AB776D17F4D306A23CD432E3F3D4F239AC495485F41CD921A1C6BCFB77C5B025A",
-          "profile": "C:/Users/pmandes/.ohos/config/openharmony/default_SFSCONWorkshop_Z3K8Mo3tKlzXOaibgePxxzle9K2aqTQVBAbweHiiOrc=.p7b",
+          "keyPassword": "0000001B91B6C9489D5246F7A1D50703FBA3C146979614345F01470A48DEB386A2393D5F3E57E558E46BC0",
+          "profile": "C:\\Users\\pmandes\\.ohos\\config\\default_SFSCONWorkshop_Z3K8Mo3tKlzXOaibgePxxzle9K2aqTQVBAbweHiiOrc=.p7b",
           "signAlg": "SHA256withECDSA",
-          "storeFile": "C:/Users/pmandes/.ohos/config/openharmony/default_SFSCONWorkshop_Z3K8Mo3tKlzXOaibgePxxzle9K2aqTQVBAbweHiiOrc=.p12",
-          "storePassword": "0000001A2FBDA29D34702BCC4411ADA904B929E712DCE916A696F206157714F5EE29E9E133BC22640E23"
+          "storeFile": "C:\\Users\\pmandes\\.ohos\\config\\default_SFSCONWorkshop_Z3K8Mo3tKlzXOaibgePxxzle9K2aqTQVBAbweHiiOrc=.p12",
+          "storePassword": "0000001B8090F59E7A4914FCA1F5329E6422E8CFA75A45717C2AEC7ED88A99752CADE2EBB583C93E4C5A37"
         }
       }
     ],
     "products": [
-            {
-              "name": "default",
-              "signingConfig": "default",
-              "compileSdkVersion": 12,
-              "compatibleSdkVersion": 12,
-              "runtimeOS": "OpenHarmony"
-            }
-//      {
-//        "name": "default",
-//        "signingConfig": "default",
-//        "targetSdkVersion": "5.1.0(18)",
-//        "compatibleSdkVersion": "5.1.0(18)",
-//        "runtimeOS": "HarmonyOS",
-//        "buildOption": {
-//          "strictMode": {
-//            "caseSensitiveCheck": true,
-//            "useNormalizedOHMUrl": true
-//          }
-//        }
-//      }
+      //            {
+      //              "name": "default",
+      //              "signingConfig": "default",
+      //              "compileSdkVersion": 12,
+      //              "compatibleSdkVersion": 12,
+      //              "runtimeOS": "OpenHarmony"
+      //            }
+      {
+        "name": "default",
+        "signingConfig": "default",
+        "targetSdkVersion": "5.1.0(18)",
+        "compatibleSdkVersion": "5.1.0(18)",
+        "runtimeOS": "HarmonyOS",
+        "buildOption": {
+          "strictMode": {
+            "caseSensitiveCheck": true,
+            "useNormalizedOHMUrl": true
+          }
+        }
+      }
     ],
     "buildModeSet": [
       {
