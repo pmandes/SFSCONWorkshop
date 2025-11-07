@@ -15,26 +15,26 @@
       }
     ],
     "products": [
-            {
-              "name": "default",
-              "signingConfig": "default",
-              "compileSdkVersion": 12,
-              "compatibleSdkVersion": 12,
-              "runtimeOS": "OpenHarmony"
-            }
-//      {
-//        "name": "default",
-//        "signingConfig": "default",
-//        "targetSdkVersion": "5.1.0(18)",
-//        "compatibleSdkVersion": "5.1.0(18)",
-//        "runtimeOS": "HarmonyOS",
-//        "buildOption": {
-//          "strictMode": {
-//            "caseSensitiveCheck": true,
-//            "useNormalizedOHMUrl": true
-//          }
-//        }
-//      }
+      {
+        "name": "default",
+        "signingConfig": "default",
+        "compileSdkVersion": 12,
+        "compatibleSdkVersion": 12,
+        "runtimeOS": "OpenHarmony"
+      }
+      //      {
+      //        "name": "default",
+      //        "signingConfig": "default",
+      //        "targetSdkVersion": "5.1.0(18)",
+      //        "compatibleSdkVersion": "5.1.0(18)",
+      //        "runtimeOS": "HarmonyOS",
+      //        "buildOption": {
+      //          "strictMode": {
+      //            "caseSensitiveCheck": true,
+      //            "useNormalizedOHMUrl": true
+      //          }
+      //        }
+      //      }
     ],
     "buildModeSet": [
       {
@@ -57,10 +57,6 @@
           ]
         }
       ]
-    },
-    {
-      "name": "data",
-      "srcPath": "./data",
     }
   ]
 }

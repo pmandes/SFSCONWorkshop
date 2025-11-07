@@ -1,15 +1,9 @@
-import { CurrentWeather, WeatherData } from '@mymeteo/data';
-import { weatherViewModel, WeatherViewModel } from '../viewmodel/WeatherViewModel';
-
 @Entry
 @Component
 struct Index {
 
-  @State weatherData?: WeatherData = undefined;
-
   aboutToAppear(): void {
     console.debug("Index page is about to appear...");
-    this.fetchWeather();
   }
 
   build() {
@@ -21,10 +15,7 @@ struct Index {
         alignItems: ItemAlign.Center,
         justifyContent: FlexAlign.Center
       }) {
-        //Text("Hello SFSCON ;)");
-
-        Text(JSON.stringify(this.weatherData));
-
+        Text("Hello SFSCON ;)").fontSize(36);
       }
       .flexGrow(1)
 
@@ -40,9 +31,5 @@ struct Index {
 
   onBackPress(): boolean | void {
     console.debug("Index page: onBackPress...");
-  }
-
-  async fetchWeather() {
-    this.weatherData = await weatherViewModel.getWeatherData(46.491592898281766, 11.342007045440635);
   }
 }
